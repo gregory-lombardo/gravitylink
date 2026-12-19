@@ -1,6 +1,6 @@
 # GravityLink
 
-[[DOI](https://zenodo.org/badge/github/1503462938.svg)](https://doi.org/10.5281/zenodo.25425416)
+[![DOI](https://zenodo.org/badge/github/1503462938.svg)](https://doi.org/10.5281/zenodo.25425416)
 
 **DOI de la version 0.5 :** [10.5281/zenodo.25425417](https://doi.org/10.5281/zenodo.25425417)
 
