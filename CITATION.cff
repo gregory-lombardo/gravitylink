@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "GravityLink: two-boundary formalism, tachyonic field and non-local gravitational link"
 version: "0.5"
+doi: "10.5281/zenodo.25425417"
 date-released: "2026-12-18"
 authors:
   - family-names: "Lombardo"
