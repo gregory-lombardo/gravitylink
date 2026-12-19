@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdfauthor={Gregory Lombardo},pdftitle={GravityLink}}
+
+\newcommand{\repofigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.82\textwidth]{#1}%
+    }{%
+      \fbox{\parbox{0.85\textwidth}{\centering Figure manquante : \texttt{\detokenize{#1}}\\
+      Lancer \texttt{python simulation.py} depuis la racine du dépôt.}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}%
+}
+
+\title{GravityLink : formalisme à deux bords, champ tachyonique\\ et lien gravitationnel non local}
+\author{Gregory Lombardo}
+\date{18 décembre 2026, version 0.5}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note formalise une hypothèse de travail, appelée GravityLink, qui relie trois ingrédients : un problème variationnel à deux bords, un champ scalaire tachyonique dont l'instabilité conduit à une condensation, et un terme d'action non local symétrique en temps couplé à la gravitation. Le texte sépare explicitement les résultats établis, les définitions proposées et les prédictions falsifiables. En particulier, une masse tachyonique est traitée comme le signe d'une instabilité du vide $T=0$, et non comme la preuve d'une particule signalant plus vite que la lumière. La rétrocausalité est formulée comme une condition au bord futur et, dans sa version probabiliste, comme un biais de sélection des chemins soumis à une condition de non-signalisation. La version 0.2 construit un noyau explicite comme fonction entière covariante de $\Box+\mu^2$, démontre la conservation du tenseur énergie-impulsion total sous l'hypothèse d'une définition invariante sous difféomorphismes, et en déduit le déplacement du pôle statique. La version 0.3 spécifie un couplage conforme minimal à la matière, en dérive l'amplitude $\alpha_\Phi=2\beta_T^2Z$ et la phase $\varphi=\pi$ des anneaux, et distingue ce régime tachyonique de la réponse de Yukawa du fond condensé. La version 0.4 cartographie les paramètres $(\mu,\beta_T)$ encore ouverts si le fond actuel est condensé, du micromètre au Système solaire. La version 0.5 transforme la fenêtre courte en protocole de laboratoire : gabarit oscillant contre gabarit de Yukawa, nuisances projetées, sensibilité requise chiffrée par Monte Carlo. Une simulation Python jointe illustre la dispersion, la condensation du champ, une correction gravitationnelle oscillante, la sélection de chemins à deux bords, le noyau, le couplage, la carte des paramètres et le protocole de laboratoire.
+\end{abstract}
+
+\noindent\textbf{Mots-clés :} problème à deux bords ; champ tachyonique ; condensation ; action non locale ; onde avancée ; couplage conforme ; carte des paramètres ; protocole de laboratoire ; gravitation ; falsifiabilité.
+
+\section{Statut de la proposition}
+
+La question n'est pas d'affirmer qu'un signal contrôlable remonte le temps. La question testable est plus étroite : un terme de lien symétrique en temps, faible et non local, peut-il biaiser la sélection des trajectoires et laisser une signature gravitationnelle distincte, sans violer les statistiques marginales du présent ?
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Couche & Statut & Contenu \\
+\midrule
+Mathématiques & Établi & Calcul variationnel, contrôle optimal, probabilités \\
+Champ tachyonique & Établi & Instabilité, condensation, masse effective positive \\
+Relativité générale & Établi & Action d'Einstein-Hilbert, équations du champ \\
+Terme $S_{\mathrm{lien}}$ & Proposé & Noyau opérateur covariant, symétrique en temps (v0.2) \\
+Couplage matière & Proposé & Conforme, $A(T)=e^{\beta_TT/M_{\mathrm{Pl}}}$, $\alpha_\Phi$ dérivé (v0.3) \\
+Carte $(\mu,\beta_T)$ & Contrainte & Ancres de Yukawa publiées, fond condensé (v0.4) \\
+Protocole oscillant/Yukawa & Test & Discrimination Monte Carlo, sensibilité chiffrée (v0.5) \\
+Intuition rétrocausale & Hypothèse & Biais probabiliste vers un attracteur futur \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Formalisme mathématique à deux bords}
+
+On considère un système $\mathcal{S}=(E,\Phi,I)$, où $E$ est un espace d'états, $\Phi$ un flot et $I$ une fonction d'incohérence. Pour un chemin $\gamma:[t_0,t_1]\to E$, on définit
+\begin{equation}
+I[\gamma]=\int_{t_0}^{t_1}\left[\frac{1}{2}\left\|\dot{\gamma}-F(\gamma)\right\|^2+U(\gamma)\right]dt
++\frac{\beta}{2}d(\gamma(t_1),\mathcal{A})^2,
+\label{eq:fonctionnelle}
+\end{equation}
+où $F$ est la dynamique naturelle, $U$ un coût local, $\mathcal{A}$ l'ensemble des attracteurs cohérents et $\beta\geq 0$ le poids de la condition future.
+
+En posant $v=\dot{\gamma}-F(\gamma)$, le chemin stationnaire vérifie
+\begin{equation}
+\dot{v}=-(DF(\gamma))^{T}v+\nabla U(\gamma),\qquad
+\gamma(t_0)=x_0,\qquad
+v(t_1)=-\beta(\gamma(t_1)-a),
+\label{eq:deux-bords}
+\end{equation}
+pour $a\in\mathcal{A}$. Le futur intervient donc comme condition au bord, au même titre mathématique que l'état initial.
+
+La version probabiliste est
+\begin{equation}
+P[\gamma]\propto \exp\left(-\frac{I[\gamma]}{\varepsilon}\right),
+\label{eq:proba-chemins}
+\end{equation}
+où $\varepsilon>0$ mesure le bruit. Pour $\varepsilon$ grand, le lien futur ne produit qu'un faible biais. Pour $\varepsilon\to 0$, le chemin de moindre incohérence domine.
+
+De manière équivalente, si $V(t,x)$ est le coût futur minimal, l'équation de Hamilton-Jacobi-Bellman s'écrit
+\begin{equation}
+-\partial_t V=U(x)+F(x)\cdot\nabla V-\frac{1}{2}\|\nabla V\|^2,
+\qquad u^{*}=F(x)-\nabla V.
+\label{eq:hjb}
+\end{equation}
+Le terme $-\nabla V$ est l'opérateur d'intuition du modèle : une dérive présente calculée à rebours depuis le coût futur.
+
+\section{Physique établie : gravitation et champ tachyonique}
+
+On pose $c=\hbar=1$ et la signature $-+++$. L'action gravitationnelle est
+\begin{equation}
+S_{\mathrm{grav}}=\frac{1}{16\pi G}\int R\sqrt{-g}\,d^4x.
+\label{eq:eh}
+\end{equation}
+Le champ scalaire $T(x)$ a pour action
+\begin{equation}
+S_T=\int\left[-\frac{1}{2}g^{\mu\nu}\partial_\mu T\partial_\nu T-V(T)\right]\sqrt{-g}\,d^4x,
+\qquad
+V(T)=-\frac{1}{2}\mu^2T^2+\frac{\lambda}{4}T^4,
+\label{eq:action-t}
+\end{equation}
+avec $\lambda>0$. Son équation du mouvement est
+\begin{equation}
+\Box T+\mu^2T-\lambda T^3=0,
+\qquad \Box=g^{\mu\nu}\nabla_\mu\nabla_\nu.
+\label{eq:eom-t}
+\end{equation}
+
+En régime linéaire, la relation de dispersion est
+\begin{equation}
+\omega^2=k^2-\mu^2.
+\label{eq:dispersion}
+\end{equation}
+Si $k<\mu$, la fréquence est imaginaire, $\omega=\pm i\Gamma$ avec $\Gamma=\sqrt{\mu^2-k^2}$ : le mode croît et le champ condense. Si $k>\mu$, la vitesse de groupe formelle $v_g=k/\sqrt{k^2-\mu^2}$ dépasse $1$, sans que cela suffise à établir un signal contrôlable.
+
+Les minima du potentiel sont
+\begin{equation}
+T_0=\pm\frac{\mu}{\sqrt{\lambda}},\qquad
+V(T_0)=-\frac{\mu^4}{4\lambda},\qquad
+m_{\mathrm{eff}}^2=V''(T_0)=2\mu^2.
+\label{eq:minima}
+\end{equation}
+Après condensation, les excitations autour de $T_0$ ont donc une masse effective positive. C'est le sens physique standard du terme tachyonique dans ce contexte : il diagnostique l'instabilité de $T=0$.
+
+\repofigure{figures/fig1_dispersion_potential.png}{À gauche, dispersion tachyonique : taux de croissance $\Gamma$ pour $k<\mu$, fréquence $\omega$ et vitesse de groupe formelle pour $k>\mu$. À droite, potentiel en double puits et minima $T_0=\pm\mu/\sqrt{\lambda}$.}{fig:dispersion}
+
+\repofigure{figures/fig2_field_condensation.png}{Simulation unidimensionnelle de l'équation \eqref{eq:eom-t}. Le champ quitte le voisinage instable de zéro, croît au taux prédit par \eqref{eq:dispersion}, puis, avec un amortissement phénoménologique $\zeta=0{,}30$, se stabilise près de $\pm T_0$ en formant des domaines.}{fig:condensation}
+
+\section{Terme de lien proposé : noyau explicite}
+
+\subsection{Construction}
+
+La version 0.1 laissait le noyau $K(x,y)$ arbitraire. C'est insuffisant : un noyau prescrit comme fonction fixe des coordonnées brise en général l'invariance sous difféomorphismes, et avec elle la conservation. La construction retenue ici définit donc le noyau comme un opérateur covariant. On pose
+\begin{equation}
+\mathcal{D}=\Box+\mu^2,\qquad
+\hat K=a\mu^2\exp\left(-\frac{\mathcal{D}^2}{M^4}\right),
+\qquad
+S_{\mathrm{lien}}=\frac{1}{2}\int T\,\hat K T\,\sqrt{-g}\,d^4x,
+\label{eq:noyau-operateur}
+\end{equation}
+où $a$ est une force sans dimension, de signe libre, et $M$ une échelle de largeur. L'action totale est
+\begin{equation}
+S_{\mathrm{total}}=S_{\mathrm{grav}}+S_{\mathrm{mat}}+S_T+S_{\mathrm{lien}}.
+\end{equation}
+Sous forme intégrale, $S_{\mathrm{lien}}=\frac{1}{2}\int\!\!\int T(x)K(x,y)T(y)\sqrt{-g_x}\sqrt{-g_y}\,d^4x\,d^4y$, où $K(x,y)=\langle x|\hat K|y\rangle$ est le noyau de l'opérateur \eqref{eq:noyau-operateur}, normalisé avec le delta invariant. En espace plat, $\Box$ a pour valeur propre $\omega^2-k^2$ sur $e^{-i\omega t+i\mathbf{k}\cdot\mathbf{x}}$, donc le noyau est explicite :
+\begin{equation}
+K(t,\mathbf{x})=\int\frac{d\omega\,d^3k}{(2\pi)^4}\,
+e^{-i\omega t+i\mathbf{k}\cdot\mathbf{x}}\,
+a\mu^2\exp\left[-\frac{(\omega^2-k^2+\mu^2)^2}{M^4}\right].
+\label{eq:noyau-plat}
+\end{equation}
+Le multiplicateur est réel et pair en $\omega$ : $K(-t,-\mathbf{x})=K(t,\mathbf{x})$. Les réponses avancée et retardée ont donc le même poids, ce qui est le geste formel central de GravityLink, dans la lignée des formulations à ondes avancées et retardées \cite{wheeler-feynman,cramer,aharonov}. Le facteur de forme est une fonction entière de $\mathcal{D}$, comme dans les gravités non locales à dérivées infinies, où ce choix évite d'introduire des pôles supplémentaires par le facteur de forme lui-même \cite{biswas,modesto}. Une représentation utile est
+\begin{equation}
+\exp\left(-\frac{\mathcal{D}^2}{M^4}\right)
+=\frac{M^2}{2\sqrt{\pi}}\int_{-\infty}^{+\infty}ds\,
+e^{-M^4s^2/4}\cos(s\mathcal{D}).
+\label{eq:temps-propre}
+\end{equation}
+L'équation du champ devient
+\begin{equation}
+\Box T+\mu^2T-\lambda T^3+\hat K T=0.
+\label{eq:eom-lien}
+\end{equation}
+Si $a\to 0$, on retrouve la relativité générale couplée à un champ scalaire. Pour un champ constant, $\hat K T=a\mu^2e^{-\mu^4/M^4}T$ : le minimum homogène est légèrement déplacé, $T_0^2=(\mu^2+a\mu^2e^{-\mu^4/M^4})/\lambda$, au lieu d'être exactement celui de \eqref{eq:minima}.
+
+\subsection{Conservation du tenseur total}
+
+On définit le tenseur énergie-impulsion total, hors action d'Einstein-Hilbert, par
+\begin{equation}
+T_{\mu\nu}^{(\mathrm{total})}
+=-\frac{2}{\sqrt{-g}}\frac{\delta(S_{\mathrm{mat}}+S_T+S_{\mathrm{lien}})}{\delta g^{\mu\nu}},
+\qquad
+T_{\mu\nu}^{(\mathrm{lien})}
+=-\frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{lien}}}{\delta g^{\mu\nu}}.
+\label{eq:tmunu-total}
+\end{equation}
+La variation non locale contenue dans $T_{\mu\nu}^{(\mathrm{lien})}$ n'a pas besoin d'être développée pour obtenir la conservation. Il suffit que la définition de $\hat K$ soit covariante : $T$ est un scalaire, $\Box$ se transforme covariantement, et l'élément de volume est invariant. L'action $S_{\mathrm{mat}}+S_T+S_{\mathrm{lien}}$ est alors invariante sous difféomorphismes. Pour un champ de vecteurs $\xi^\nu$ à support compact, l'identité de Noether associée donne, en notant $E_T=\frac{1}{\sqrt{-g}}\delta S/\delta T$,
+\begin{equation}
+\nabla^\mu T_{\mu\nu}^{(\mathrm{total})}
+=E_T\nabla_\nu T+\text{termes d'équations de la matière}.
+\label{eq:noether}
+\end{equation}
+Sur les équations du mouvement, le membre de droite s'annule, donc
+\begin{equation}
+\nabla^\mu T_{\mu\nu}^{(\mathrm{total})}=0,
+\qquad
+G_{\mu\nu}=8\pi G\,T_{\mu\nu}^{(\mathrm{total})}.
+\label{eq:conservation}
+\end{equation}
+C'est le résultat principal de cette version. Deux précisions sont essentielles. D'abord, $T_{\mu\nu}^{(\mathrm{lien})}$ seul n'est pas conservé : il échange de l'énergie-impulsion avec $T$ et la matière, et seul le total l'est. Ensuite, la preuve suppose une définition de $\exp(-\mathcal{D}^2/M^4)$ invariante sous difféomorphismes et des termes de bord nuls. En espace plat, \eqref{eq:noyau-plat} fournit cette définition. En espace courbe lorentzien, \eqref{eq:temps-propre} est une voie formelle ; sa définition rigoureuse, prescription $i\varepsilon$ comprise, reste le point mathématique à fermer \cite{wald}.
+
+\subsection{Spectre : un seul pôle déplacé}
+
+En régime linéaire, posons $u=\omega^2-k^2+\mu^2$. La relation de dispersion issue de \eqref{eq:eom-lien} est
+\begin{equation}
+g(u)\equiv u+a\mu^2e^{-u^2/M^4}=0.
+\label{eq:dispersion-noyau}
+\end{equation}
+Comme $g'(u)=1-\frac{2a\mu^2u}{M^4}e^{-u^2/M^4}$, la fonction $g$ est strictement croissante, donc \eqref{eq:dispersion-noyau} a une racine unique, dès que
+\begin{equation}
+\frac{|a|\mu^2}{M^2}<\sqrt{\frac{e}{2}}\approx 1{,}166.
+\label{eq:unicite}
+\end{equation}
+Dans ce régime, le noyau n'ajoute aucun mode : il déplace le pôle existant. La racine s'écrit $u_*=-s_*$, où $s_*$ résout $s_*=a\mu^2e^{-s_*^2/M^4}$ pour $a>0$, et l'échelle tachyonique effective devient
+\begin{equation}
+\mu_*^2=\mu^2+s_*,\qquad \omega^2=k^2-\mu_*^2.
+\label{eq:mu-etoile}
+\end{equation}
+Pour l'exemple numérique de la simulation, $a=0{,}30$ et $M=0{,}70\,\mu$, on obtient $|a|\mu^2/M^2=0{,}612$, $s_*=0{,}237\,\mu^2$ et $\mu_*=1{,}112\,\mu$. Après condensation, au contraire, l'excitation a $\omega^2-k^2\approx 2\mu^2$, donc $u\approx 3\mu^2$ et le facteur du noyau vaut $e^{-9\mu^4/M^4}$, négligeable pour ces paramètres : la masse effective positive $m_{\mathrm{eff}}^2=2\mu^2$ est pratiquement inchangée. Le noyau agit près de la couche tachyonique $u=0$, pas sur l'excitation condensée.
+
+\subsection{Réponse statique : noyau en sinus, pôle en cosinus}
+
+La réponse à une source statique fait intervenir le noyau intégré en temps,
+\begin{equation}
+K_{\mathrm{stat}}(r)=\int_{-\infty}^{+\infty}K(t,r)\,dt
+=\int\frac{d^3k}{(2\pi)^3}e^{i\mathbf{k}\cdot\mathbf{x}}\,
+a\mu^2\exp\left[-\frac{(k^2-\mu^2)^2}{M^4}\right].
+\label{eq:noyau-statique}
+\end{equation}
+Le multiplicateur est concentré sur la couche $k\approx\mu$, de largeur $M^2/(2\mu)$. Pour $M\lesssim\mu$, l'intégrale donne l'asymptotique
+\begin{equation}
+K_{\mathrm{stat}}(r)\approx
+\frac{a\mu^2M^2}{4\pi^{3/2}r}\sin(\mu r)\,
+\exp\left[-\left(\frac{M^2r}{4\mu}\right)^2\right],
+\label{eq:noyau-statique-asymp}
+\end{equation}
+c'est-à-dire un sinus sous enveloppe gaussienne de longueur $L_{\mathrm{env}}=4\mu/M^2$, soit $L_{\mathrm{env}}\mu=8{,}16$ pour l'exemple numérique. Le propagateur statique, lui, a son pôle en $k=\mu_*$ : en prescription de valeur principale, sa transformée de Fourier est proportionnelle à $\cos(\mu_*r)/(4\pi r)$, avec un facteur de résidu
+\begin{equation}
+Z=\left(1+\frac{2s_*^2}{M^4}\right)^{-1}=0{,}68
+\label{eq:residu}
+\end{equation}
+pour l'exemple numérique. Il faut donc distinguer les deux objets : le noyau statique oscille en sinus sous enveloppe, la réponse propagée oscille en cosinus au pôle déplacé $\mu_*$.
+
+\repofigure{figures/fig5_kernel.png}{Noyau explicite de la version 0.2, pour $a=0{,}30$ et $M=0{,}70\,\mu$. À gauche, multiplicateur statique concentré sur la couche $k\approx\mu$, avec le pôle déplacé $\mu_*$. À droite, noyau statique exact comparé à l'asymptotique \eqref{eq:noyau-statique-asymp} : sinus sous enveloppe gaussienne.}{fig:noyau}
+
+Ce que la construction ne règle pas doit être dit nettement : un noyau pair en temps produit une réponse avancée à une source contrôlable. La condition de non-signalisation reste donc une contrainte supplémentaire sur les préparations permises, pas une conséquence automatique du noyau.
+
+\section{Couplage à la matière et amplitude dérivée}
+
+\subsection{Choix du couplage}
+
+Jusqu'à la version 0.2, $\alpha_\Phi$ et $\varphi$ dans le potentiel oscillant étaient des paramètres libres. On spécifie maintenant le canal de lecture par la matière : couplage conforme minimal, dans la lignée des théories tenseur-scalaires \cite{damour},
+\begin{equation}
+S_{\mathrm{mat}}=S_{\mathrm{mat}}\left[\psi,A^2(T)g_{\mu\nu}\right],
+\qquad
+A(T)=\exp\left(\frac{\beta_TT}{M_{\mathrm{Pl}}}\right),
+\label{eq:couplage-conforme}
+\end{equation}
+où $M_{\mathrm{Pl}}$ est la masse de Planck réduite et $\beta_T$ un couplage sans dimension. La matière voit la métrique $A^2(T)g_{\mu\nu}$. Ce couplage est universel, donc il préserve le principe d'équivalence faible pour les corps d'épreuve, mais il brise la symétrie $T\to-T$ dans le secteur matière : une densité $\rho$ favorise le signe de $T$ opposé à celui de $\beta_T$. Le signe de $\beta_T$ seul n'est pas observable, car $T\to-T$ l'inverse ; $\alpha_\Phi$ ne dépendra que de $\beta_T^2$.
+
+L'action reste invariante sous difféomorphismes, donc la preuve de conservation de la version 0.2 s'étend sans changement, avec échange d'énergie-impulsion entre matière, champ et lien. Pour une source statique non relativiste de densité $\rho$, l'équation linéarisée autour d'un fond $T_{\mathrm{bg}}$, en notant $\phi=T-T_{\mathrm{bg}}$, est
+\begin{equation}
+\Box\phi-V''(T_{\mathrm{bg}})\phi+\hat K\phi=\frac{\beta_T}{M_{\mathrm{Pl}}}\rho,
+\label{eq:reponse-lineaire}
+\end{equation}
+et le potentiel ressenti par une masse d'épreuve contient, outre le potentiel newtonien, le terme $\Phi_T=(\beta_T/M_{\mathrm{Pl}})\phi$, au facteur constant $A(T_{\mathrm{bg}})$ près, absorbé dans les masses et dans la calibration de $G$. En régime statique, le dénominateur de Fourier de \eqref{eq:reponse-lineaire} est
+\begin{equation}
+D_{\mathrm{bg}}(k)=k^2+V''(T_{\mathrm{bg}})
+-a\mu^2\exp\left[-\frac{(k^2-\mu^2)^2}{M^4}\right].
+\label{eq:denominateur-fond}
+\end{equation}
+Toute la phénoménologie tient alors dans le signe de $V''(T_{\mathrm{bg}})$.
+
+\subsection{Fond tachyonique : anneaux, amplitude et phase}
+
+Autour du fond instable $T_{\mathrm{bg}}\approx0$, $V''(0)=-\mu^2$ et $D_{\mathrm{bg}}(k)=k^2-\mu^2-a\mu^2e^{-(k^2-\mu^2)^2/M^4}$, de pôle $k=\mu_*$ et de résidu $Z$ donné par \eqref{eq:residu}. La transformée de Fourier en prescription de valeur principale donne, pour une masse $M$,
+\begin{equation}
+\Phi_T(r)=+2\beta_T^2Z\,\frac{GM}{r}\cos(\mu_*r),
+\qquad\text{donc}\qquad
+\Phi_N(r)=-\frac{GM}{r}\left[1-\alpha_\Phi\cos(\mu_*r)\right],
+\quad \alpha_\Phi=2\beta_T^2Z.
+\label{eq:alpha-derive}
+\end{equation}
+Dans la paramétrisation \eqref{eq:potentiel-oscillant}, cela fixe
+\begin{equation}
+\alpha_\Phi=2\beta_T^2Z,\qquad \varphi=\pi.
+\label{eq:phase-pi}
+\end{equation}
+La phase n'est plus libre : là où $\cos(\mu_*r)>0$, l'attraction est réduite. Pour l'exemple numérique $Z=0{,}68$, on obtient $\alpha_\Phi=0{,}123$ pour $\beta_T=0{,}30$, $\alpha_\Phi=0{,}0136$ pour $\beta_T=0{,}10$, et l'amplitude illustrative $\alpha_\Phi=0{,}10$ des figures correspond à $\beta_T=0{,}271$.
+
+Ce régime doit être énoncé sans embellissement : $T_{\mathrm{bg}}\approx0$ est instable, avec un temps de croissance d'ordre $1/\mu_*$. Les anneaux sont donc une réponse linéaire formelle autour d'un fond tachyonique, pertinente après une trempe, dans le cœur d'une paroi de domaine où $T$ traverse zéro, ou dans une région où la symétrie est restaurée. Ce n'est pas l'équilibre statique éternel du vide condensé.
+
+\subsection{Fond condensé : réponse de Yukawa}
+
+Autour du fond condensé $T_{\mathrm{bg}}\approx T_0$, $V''(T_0)=2\mu^2$ et le pôle statique est imaginaire, $k\approx i m_{\mathrm{eff}}$ avec $m_{\mathrm{eff}}^2=2\mu^2$. La même dérivation donne alors la réponse ordinaire d'un scalaire massif,
+\begin{equation}
+\Phi_N(r)=-\frac{GM}{r}\left[1+2\beta_T^2e^{-m_{\mathrm{eff}}r}\right],
+\qquad m_{\mathrm{eff}}=\sqrt{2}\,\mu.
+\label{eq:yukawa-condense}
+\end{equation}
+Le contraste est net et falsifiable : fond tachyonique, anneaux répulsifs en phase $\pi$ d'amplitude $2\beta_T^2Z$ ; fond condensé, Yukawa attractif d'amplitude $2\beta_T^2$ et de portée $1/(\sqrt{2}\mu)$. Si le vide local actuel est condensé, c'est \eqref{eq:yukawa-condense}, et non les anneaux, qui doit être confrontée aux données présentes.
+
+\repofigure{figures/fig6_coupling.png}{Couplage conforme de la version 0.3. À gauche, correction relative au potentiel newtonien pour $\beta_T=0{,}30$ : anneaux $-\alpha_\Phi\cos(\mu_*r)$ autour du fond tachyonique, Yukawa attractif autour du fond condensé. À droite, amplitude dérivée $\alpha_\Phi=2Z\beta_T^2$ et borne de Cassini dans le régime de longue portée.}{fig:couplage}
+
+\subsection{Bornes existantes, selon l'échelle}
+
+Les bornes dépendent de l'échelle $1/\mu_*$, que le modèle ne fixe pas encore. Trois régimes donnent l'ordre de grandeur.
+
+\begin{itemize}
+\item \textbf{Longue portée solaire.} Si $m_{\mathrm{eff}}\times1\,\mathrm{UA}\ll1$, le scalaire est effectivement sans masse à l'échelle du Système solaire et $\gamma-1\approx-4\beta_T^2$. Cassini donne $\gamma=1+(2{,}1\pm2{,}3)\times10^{-5}$ \cite{bertotti}, soit $\beta_T\lesssim2{,}4\times10^{-3}$ en ordre de grandeur et $\alpha_\Phi\lesssim7{,}8\times10^{-6}$. Un couplage $\beta_T\sim0{,}3$ est exclu dans ce régime.
+\item \textbf{Échelle terrestre, fond condensé.} Pour une portée de Yukawa entre $1$ et $10$ rayons terrestres, les données laser LAGEOS contraignent l'amplitude de Yukawa à $|\alpha|\lesssim10^{-10}$ à $4\times10^{-9}$ \cite{iorio}, ce qui imposerait $\beta_T\lesssim10^{-5}$ en ordre de grandeur si $1/m_{\mathrm{eff}}$ est à cette échelle.
+\item \textbf{Courte portée de laboratoire, fond condensé.} Les balances de torsion excluent, à $95\,\%$, une interaction de Yukawa d'intensité gravitationnelle, $|\alpha|\geq1$, pour les portées supérieures à $38{,}6\,\mu\mathrm{m}$ \cite{lee}. Ici $\alpha=2\beta_T^2$, donc $\beta_T\gtrsim0{,}71$ est exclu si $1/m_{\mathrm{eff}}>38{,}6\,\mu\mathrm{m}$.
+\end{itemize}
+
+Ces bornes sont des bornes de Yukawa ou de PPN. Elles ne se transposent pas telles quelles en borne sur $\alpha_\Phi$ oscillant : le gabarit en $\cos(\mu_*r)$ doit être réajusté aux données. Elles suffisent néanmoins à exclure qualitativement une amplitude $\alpha_\Phi\sim0{,}1$ aux échelles terrestre et solaire, et elles montrent où un signal pourrait encore se cacher : très courte portée, couplage $\beta_T$ petit, ou régime de fond non condensé.
+
+\section{Carte des paramètres}
+
+La question devient quantitative : où, dans le plan $(\mu,\beta_T)$, le modèle a-t-il encore le droit d'exister si le fond actuel est condensé ? Dans ce régime, la réponse est le Yukawa \eqref{eq:yukawa-condense}, d'amplitude $\alpha_Y=2\beta_T^2$ et de portée
+\begin{equation}
+\lambda_Y=\frac{1}{m_{\mathrm{eff}}}=\frac{1}{\sqrt{2}\,\mu},
+\qquad
+\mu[\mathrm{eV}]=\frac{1{,}40\times10^{-7}}{\lambda_Y[\mathrm{m}]},
+\qquad
+\beta_T^{\max}=\sqrt{\frac{\alpha_Y^{\max}}{2}}.
+\label{eq:carte-conversion}
+\end{equation}
+Chaque borne publiée sur un Yukawa $(\alpha_Y,\lambda_Y)$ se traduit donc en borne sur $\beta_T$ à l'échelle $\lambda_Y$ correspondante. Le tableau ci-dessous rassemble les ancres utilisées, du micromètre au Système solaire. Ce sont des ordres de grandeur publiés, pas une courbe d'exclusion officielle : l'enveloppe de la figure \ref{fig:carte} interpole entre ancres en échelle log-log et doit être lue comme schématique, surtout entre le centimètre et le rayon terrestre. Le point géophysique des mines est une sensibilité d'ordre $10^{-2}$, associée historiquement à une anomalie de signe négatif, pas une borne propre moderne \cite{holding}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Échelle & $\lambda_Y$ & $\alpha_Y^{\max}$ & $\beta_T^{\max}$ \\
+\midrule
+Geraci et al. \cite{geraci} & $10\,\mu\mathrm{m}$ & $1{,}4\times10^{4}$ & $84$ \\
+Lee et al. \cite{lee} & $38{,}6\,\mu\mathrm{m}$ & $1$ & $0{,}71$ \\
+Ke et al. \cite{ke} & $1\,\mathrm{cm}$ & $10^{-4}$ & $7{,}1\times10^{-3}$ \\
+Mines, sensibilité \cite{holding} & $200\,\mathrm{m}$ & $\sim10^{-2}$ & $7{,}1\times10^{-2}$ \\
+LAGEOS \cite{iorio} & $1\,R_{\mathrm{Terre}}$ & $10^{-10}$ & $7{,}1\times10^{-6}$ \\
+Périgée lunaire \cite{iorio2012} & $15$--$60\,R_{\mathrm{Terre}}$ & $3\times10^{-11}$ & $3{,}9\times10^{-6}$ \\
+Planètes \cite{li} & $0{,}15\,\mathrm{UA}$ & $3{,}1\times10^{-11}$ & $3{,}9\times10^{-6}$ \\
+Cassini, PPN \cite{bertotti} & $\gg1\,\mathrm{UA}$ & --- & $2{,}4\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\repofigure{figures/fig7_parameter_map.png}{Carte des paramètres $(\lambda_Y,\beta_T)$ si le fond actuel est condensé. Points : ancres publiées du tableau. Tirets : interpolation schématique en log-log entre ancres. Rouge : exclu dans ce régime. Vert : encore ouvert. L'axe supérieur donne $\mu$ en eV par \eqref{eq:carte-conversion}. Le plateau Cassini à longue portée est une borne PPN sur $\beta_T$, pas une borne de Yukawa.}{fig:carte}
+
+Lecture de la carte, toujours sous l'hypothèse du fond condensé :
+
+\begin{itemize}
+\item \textbf{Couplage fort, $\beta_T=0{,}30$.} Il ne survit qu'à très courte portée : $\lambda_Y\lesssim109\,\mu\mathrm{m}$ sur l'interpolation Lee--Ke, soit $\mu\gtrsim1{,}3\,\mathrm{meV}$. La période des anneaux tachyoniques associés, $2\pi/\mu_*\approx8\lambda_Y$, serait alors inférieure à $0{,}87\,\mathrm{mm}$.
+\item \textbf{Couplage modéré, $\beta_T=0{,}10$.} Même conclusion, relâchée : $\lambda_Y\lesssim409\,\mu\mathrm{m}$, $\mu\gtrsim0{,}34\,\mathrm{meV}$, période d'anneaux inférieure à $3{,}3\,\mathrm{mm}$.
+\item \textbf{Couplage faible, $\beta_T=0{,}01$.} Ouvert à courte portée, $\lambda_Y\lesssim6{,}6\,\mathrm{mm}$, et possiblement dans une fenêtre géophysique intermédiaire que l'interpolation schématique ne suffit pas à établir. Exclu aux échelles terrestre, lunaire et planétaire, et exclu en longue portée par Cassini.
+\item \textbf{Couplage très faible, $\beta_T=10^{-3}$.} Ouvert à courte portée et en très longue portée, sous le plateau Cassini $\beta_T\lesssim2{,}4\times10^{-3}$. L'amplitude d'anneaux correspondante serait $\alpha_\Phi=2Z\beta_T^2\approx1{,}4\times10^{-6}$.
+\item \textbf{Échelles terrestre et planétaire.} Elles exigent $\beta_T$ d'ordre $4\times10^{-6}$ ou moins, donc $\alpha_\Phi$ d'ordre $2\times10^{-11}$ : gravitationnellement invisible dans ce canal.
+\end{itemize}
+
+Deux avertissements ferment la carte. D'abord, elle contraint le fond condensé ; elle ne contraint pas directement les anneaux du fond tachyonique, dont le gabarit oscillant reste à réajuster aux données. Ensuite, le remontée du plateau Cassini à $\lambda_Y\gg1\,\mathrm{UA}$ n'est pas une erreur : quand la portée dépasse largement le Système solaire, le Yukawa devient presque une renormalisation constante de $G$, la borne planétaire sur $\alpha_Y$ s'affaiblit, et il reste la borne PPN sur $\beta_T$.
+
+\section{Protocole de laboratoire : oscillant contre Yukawa}
+
+La carte de la version 0.4 désigne une fenêtre testable : couplage modéré, portée courte. On fixe un point de référence, pas une prédiction : $\beta_T=0{,}10$, $\lambda_Y=200\,\mu\mathrm{m}$, donc $\mu=0{,}70\,\mathrm{meV}$, période d'anneaux $2\pi/\mu_*\approx8\lambda_Y=1{,}6\,\mathrm{mm}$, $\alpha_\Phi=2Z\beta_T^2=0{,}0136$ pour $Z=0{,}68$, et $\alpha_Y=2\beta_T^2=0{,}020$ dans le régime condensé.
+
+\subsection{Gabarits en force}
+
+Une balance mesure une force ou un couple, pas un potentiel. Pour $\Phi=-(GM/r)[1+g(r)]$, la correction relative de force attractive est $g-rg'$. Les deux régimes donnent donc
+\begin{equation}
+g_{\mathrm{osc}}(s)=-\alpha_\Phi\left[\cos(\mu_*s)+\mu_*s\sin(\mu_*s)\right],
+\qquad
+g_{\mathrm{Y}}(s)=\alpha_Y\left(1+\frac{s}{\lambda_Y}\right)e^{-s/\lambda_Y},
+\label{eq:gabarits-force}
+\end{equation}
+où $s$ est la séparation source--test. Le terme $\mu_*s\sin(\mu_*s)$ est la signature : la force oscillante change de signe et ne s'éteint pas exponentiellement, alors que le Yukawa reste attractif et monotone. En contrepartie, des corps étendus moyennent la phase : si l'épaisseur effective $\sigma_{\mathrm{géo}}$ approche $1/\mu_*$, les anneaux sont lavés. Le protocole exige donc des masses sources et tests minces, $\sigma_{\mathrm{géo}}\approx30\,\mu\mathrm{m}$ dans la simulation, très inférieur à la période de $1{,}6\,\mathrm{mm}$.
+
+\subsection{Appareil et balayage}
+
+Le schéma suit les balances de torsion à courte portée : détecteur stationnaire, attracteur rotatif à symétrie azimutale, séparations de $52\,\mu\mathrm{m}$ à $3{,}0\,\mathrm{mm}$ \cite{lee}. On y ajoute quatre exigences propres au gabarit oscillant : masses minces pour éviter le lavage de phase, deux pas azimutaux donnant deux enveloppes géométriques différentes, membrane conductrice de blindage entre source et test, et balayage de séparation en ordre randomisé avec décalages aveugles. L'observable simulée est le résidu de couple normalisé en $49$ points de séparation, avec une enveloppe newtonienne $N(s)=\exp[-(s-s_{\min})/500\,\mu\mathrm{m}]$ et un bruit $\varepsilon$ par point, relatif au signal newtonien de référence.
+
+Les nuisances minimales sont projetées avant comparaison : décalage constant et échelle de calibration newtonienne. C'est conservateur pour le Yukawa, dont une partie est absorbée par ces nuisances, et c'est précisément ce qui rend la discrimination asymétrique.
+
+\repofigure{figures/fig8_lab_protocol.png}{Protocole de la version 0.5 au point $\beta_T=0{,}10$, $\lambda_Y=200\,\mu\mathrm{m}$. À gauche, résidus des gabarits oscillant et de Yukawa après projection des nuisances, bande de bruit $\varepsilon=0{,}003$ par point. À droite, fraction de classification correcte par Monte Carlo, $300$ tirages par cas, amplitude et échelle de chaque gabarit ajustées librement.}{fig:protocole}
+
+\subsection{Sensibilité requise}
+
+Après projection des nuisances, les normes de signal sont $0{,}0250$ pour l'oscillant et $0{,}0106$ pour le Yukawa. Le meilleur ajustement de Yukawa sur un vrai signal oscillant laisse un résidu de norme $0{,}0191$ ; le meilleur ajustement oscillant sur un vrai Yukawa laisse $0{,}00471$. En critère $5\sigma$ sur le résidu, il faut donc
+\begin{equation}
+\varepsilon\lesssim5{,}0\times10^{-3}\ \text{(détecter l'oscillant)},\qquad
+\varepsilon\lesssim3{,}8\times10^{-3}\ \text{(oscillant contre Yukawa)},\qquad
+\varepsilon\lesssim9{,}4\times10^{-4}\ \text{(discriminer dans les deux sens)}.
+\label{eq:sensibilite-requise}
+\end{equation}
+Le Monte Carlo confirme l'asymétrie :
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\varepsilon$ par point & Vrai oscillant & Vrai Yukawa & Marge médiane $\Delta\chi^2$ \\
+\midrule
+$0{,}003$ & $100\,\%$ correct & $67\,\%$ correct & $40$ contre $1{,}1$ \\
+$0{,}001$ & $100\,\%$ correct & $99{,}7\,\%$ correct & $366$ contre $20$ \\
+$0{,}0005$ & $100\,\%$ correct & $100\,\%$ correct & $1457$ contre $87$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Autrement dit, voir les anneaux est facile dès $\varepsilon=0{,}003$ ; prouver qu'un signal monotone est un Yukawa et pas un oscillant demande $\varepsilon\approx0{,}001$. En échelle absolue, deux masses de $10\,\mathrm{mg}$ à $200\,\mu\mathrm{m}$ donnent une force de référence de $1{,}7\times10^{-13}\,\mathrm{N}$, soit un couple de $1{,}7\,\mathrm{fN\,m}$ avec un bras de $1\,\mathrm{cm}$. Avec une densité de bruit de couple de $0{,}15\,\mathrm{fN\,m}/\sqrt{\mathrm{Hz}}$, du niveau rapporté par une balance de torsion miniature récente \cite{an}, le temps d'intégration total des $49$ points serait d'environ $12$ heures pour $\varepsilon=0{,}003$, $110$ heures pour $\varepsilon=0{,}001$ et $440$ heures pour $\varepsilon=0{,}0005$. Ordres de grandeur seulement : le transfert géométrique réel doit être calculé par intégration volumique des masses choisies.
+
+\subsection{Contrôles et critère de décision}
+
+Les systématiques dominantes à courte portée sont électrostatiques, magnétiques, thermiques et métrologiques : potentiels de contact, force de Casimir entre surfaces proches, inclinaison, erreur de séparation et inhomogénéités de densité. Le protocole les attaque par des contrôles qui changent le signal gravitationnel sans changer les fonds, ou l'inverse : inversion de phase de l'attracteur, changement de pas azimutal, changement d'épaisseur des masses, qui doit laver l'oscillant de façon prédite sans éteindre le Yukawa de la même façon, substitution de matériau à géométrie fixe, et harmoniques latérales hors signal comme canaux de contrôle.
+
+Critère préenregistré proposé : revendiquer une discrimination seulement si $\Delta\chi^2>25$ entre les deux gabarits, avec amplitude et période compatibles entre les deux pas azimutaux et entre deux épaisseurs. Un résultat nul se convertirait en limite supérieure sur $\alpha_\Phi$ en fonction de la période, ce qui est la forme sous laquelle les données existantes devraient aussi être réanalysées.
+
+Dernier avertissement, inchangé : ce protocole teste le gabarit oscillant s'il est présent. Un résultat nul ne réfute pas le régime condensé, qui prédit le Yukawa. Un signal oscillant confirmé, lui, impliquerait que le fond local n'est pas simplement condensé, par exemple une paroi de domaine ou une région de symétrie restaurée. C'est exactement pour cela que le test vaut d'être fait proprement.
+
+\section{Signatures et falsifiabilité}
+
+\subsection{Correction gravitationnelle oscillante}
+
+En champ faible, en régime statique et autour du fond tachyonique, le couplage conforme donne la forme
+\begin{equation}
+\Phi_N(r)=-\frac{GM}{r}\left[1+\alpha_\Phi\cos(\mu_*r+\pi)\right],
+\label{eq:potentiel-oscillant}
+\end{equation}
+avec $\alpha_\Phi=2\beta_T^2Z$ dérivé en \eqref{eq:alpha-derive} et une phase $\varphi=\pi$ fixée par le signe du couplage. Le contraste avec le fond condensé est net : celui-ci donne la correction de Yukawa \eqref{eq:yukawa-condense}, qui s'éteint exponentiellement, alors que \eqref{eq:potentiel-oscillant} prédit des anneaux de période $2\pi/\mu_*$ autour du fond tachyonique. Les paramètres restants à fixer par l'observation sont donc $\mu$, $a$, $M$ et $\beta_T$, plus le régime de fond $T_{\mathrm{bg}}$ \cite{will}.
+
+\repofigure{figures/fig3_gravity_potential.png}{Potentiel newtonien corrigé. La correction tachyonique oscille en $\cos(\mu r)$, alors que la correction de Yukawa décroît exponentiellement. Paramètres illustratifs : $GM=1$, $\mu_*=m=1$, $\alpha_\Phi=0{,}10$, soit $\beta_T\approx0{,}27$ pour $Z=0{,}68$.}{fig:potentiel}
+
+\subsection{Biais rétrocausal sans signalisation}
+
+Pour un état présent $x$ et un état futur $f$, la version probabiliste du modèle doit satisfaire
+\begin{equation}
+\sum_f P(x\mid f)P(f)=P(x).
+\label{eq:non-signalisation}
+\end{equation}
+Le futur peut être corrélé au présent, mais un choix futur contrôlable ne doit pas modifier les statistiques marginales du présent. Toute violation reproductible de \eqref{eq:non-signalisation} transformerait l'hypothèse en revendication de signalisation rétrocausale, avec un niveau de preuve beaucoup plus élevé.
+
+\repofigure{figures/fig4_two_boundary.png}{À gauche, chemins minimisant \eqref{eq:fonctionnelle} pour $F=0$, $U=0$, $x_0=0$, $a=1$ et plusieurs valeurs de $\beta$. À droite, distribution de l'extrémité pour $\beta=2$ et plusieurs bruits $\varepsilon$. Le futur attire le chemin sans le fixer lorsque $\beta$ et $1/\varepsilon$ restent finis.}{fig:deux-bords}
+
+\subsection{Échelles et covariance}
+
+Si l'horizon temporel du lien est $\tau$, il ne faut pas identifier automatiquement $\tau$ à $1/\mu$. Pour $\tau\sim 1\,\mathrm{s}$, $\hbar/\tau\approx 6{,}6\times10^{-16}\,\mathrm{eV}$, ce qui imposerait une échelle spatiale immense. Le modèle doit donc séparer l'échelle de condensation $\mu$, la force $a$, la largeur $M$ du noyau, le couplage $\beta_T$ et l'horizon $\tau$ du biais probabiliste.
+
+Le noyau de la version 0.2 choisit la voie covariante : il ne définit aucun présent privilégié. Si l'intuition exige un feuilletage temporel pour sa lecture, ce feuilletage est une structure supplémentaire, distincte du noyau, et devra être testé comme tel.
+
+\section{Simulation jointe}
+
+Le fichier \texttt{simulation.py} du dépôt produit les huit figures de cette note et un fichier \texttt{results.json}. Il utilise $\mu=1$, $\lambda=1$, $\alpha=0{,}10$, $\zeta=0{,}30$, $a=0{,}30$, $M=0{,}70$, $\beta_T=0{,}30$ et une graine aléatoire fixe. Pour le noyau, il résout $s_*=a\mu^2e^{-s_*^2/M^4}$, vérifie le critère d'unicité \eqref{eq:unicite} et compare le noyau statique exact à son asymptotique \eqref{eq:noyau-statique-asymp}. Pour le couplage, il calcule $\alpha_\Phi=2\beta_T^2Z$, l'amplitude de Yukawa du fond condensé et la borne de Cassini de longue portée. Pour la carte des paramètres, il convertit les ancres publiées $(\alpha_Y,\lambda_Y)$ en bornes sur $\beta_T$ par \eqref{eq:carte-conversion} et calcule les croisements de courte portée. Pour le protocole, il projette les gabarits de force \eqref{eq:gabarits-force} sur les nuisances, calcule les seuils \eqref{eq:sensibilite-requise} et classe les deux hypothèses par Monte Carlo. La simulation de champ résout, en une dimension spatiale et avec conditions périodiques,
+\begin{equation}
+\partial_t^2T+2\zeta\partial_tT=\partial_x^2T+\mu^2T-\lambda T^3,
+\end{equation}
+par un schéma semi-implicite. L'amortissement $\zeta$ est phénoménologique : il représente une dissipation vers des degrés de liberté non modélisés et ne fait pas partie de l'équation fondamentale \eqref{eq:eom-t}. Les contrôles attendus sont : croissance initiale compatible avec $s=-\zeta+\sqrt{\zeta^2+\mu^2-k_0^2}$ pour le mode semé $k_0$, stabilisation de $|T|$ près de $T_0$, et formation de domaines de signes opposés.
+
+Commandes, depuis la racine du dépôt :
+\begin{verbatim}
+pip install -r requirements.txt
+python simulation.py
+pdflatex main.tex
+pdflatex main.tex
+\end{verbatim}
+
+\section{Limites ouvertes}
+
+\begin{enumerate}
+\item Donner une définition rigoureuse de $\exp(-\mathcal{D}^2/M^4)$ en espace courbe lorentzien, prescription $i\varepsilon$ et termes de bord compris, de sorte que la preuve de conservation devienne inconditionnelle.
+\item Choisir une fenêtre de la carte des paramètres, donc une échelle $\mu$ et un régime de fond $T_{\mathrm{bg}}$ : sans cela, anneaux tachyoniques et Yukawa condensé restent deux prédictions conditionnelles, pas une prédiction unique.
+\item Réajuster le gabarit oscillant en $\cos(\mu_*r)$ aux données de laboratoire, de satellite et de Système solaire, au lieu de transposer les bornes de Yukawa.
+\item Décider si la lecture de l'intuition exige un feuilletage privilégié en plus du noyau covariant, puis en tirer les conséquences observationnelles.
+\item Formuler un protocole d'intuition préenregistré, avec critère de réfutation et contrôle de \eqref{eq:non-signalisation}.
+\item Remplacer l'enveloppe schématique de la carte par une courbe d'exclusion numérisée, et le transfert géométrique du protocole par une intégration volumique des masses réelles, épaisseurs et pas azimutaux compris.
+\end{enumerate}
+
+\section*{Conclusion}
+GravityLink, sous la forme présentée ici, est un programme de recherche et non un résultat établi. La version 0.2 a donné un noyau opérateur explicite, pair en temps, dont la covariance donne la conservation du tenseur total et qui déplace le pôle tachyonique de $\mu$ à $\mu_*$. La version 0.3 y ajoute un couplage conforme à la matière, d'où $\alpha_\Phi=2\beta_T^2Z$ et $\varphi=\pi$ autour du fond tachyonique, contre un Yukawa attractif d'amplitude $2\beta_T^2$ autour du fond condensé. La version 0.4 cartographie où ces paramètres peuvent encore vivre si le fond est condensé : couplage fort seulement sous la centaine de micromètres, échelles terrestre et planétaire seulement pour $\beta_T$ d'ordre $4\times10^{-6}$, longue portée sous le plateau Cassini. La version 0.5 en fait un protocole : au point $\beta_T=0{,}10$, $\lambda_Y=200\,\mu\mathrm{m}$, un bruit de $0{,}003$ par point suffit à reconnaître les anneaux, et $0{,}001$ à discriminer dans les deux sens. Restent ouverts la définition lorentzienne rigoureuse du noyau, le transfert géométrique réel de l'appareil, le réajustement du gabarit oscillant aux données existantes, et le statut du biais sans signalisation.
+
+\begin{thebibliography}{99}
+\bibitem{wheeler-feynman} J.~A. Wheeler et R.~P. Feynman, Interaction with the Absorber as the Mechanism of Radiation, \emph{Reviews of Modern Physics} \textbf{17}, 157--181 (1945).
+\bibitem{cramer} J.~G. Cramer, The Transactional Interpretation of Quantum Mechanics, \emph{Reviews of Modern Physics} \textbf{58}, 647--687 (1986).
+\bibitem{aharonov} Y.~Aharonov, D.~Z. Albert et L.~Vaidman, How the Result of a Measurement of a Component of the Spin of a Spin-1/2 Particle Can Turn Out to Be 100, \emph{Physical Review Letters} \textbf{60}, 1351--1354 (1988).
+\bibitem{sen} A.~Sen, Tachyon Dynamics in Open String Theory, \emph{International Journal of Modern Physics A} \textbf{17}, 1797--1854 (2002).
+\bibitem{hamilton} R.~S. Hamilton, Three-Manifolds with Positive Ricci Curvature, \emph{Journal of Differential Geometry} \textbf{17}, 255--306 (1982).
+\bibitem{perelman} G.~Perelman, The Entropy Formula for the Ricci Flow and Its Geometric Applications, arXiv:math/0211159 (2002).
+\bibitem{biswas} T.~Biswas, A.~Mazumdar et W.~Siegel, Bouncing Universes in String-Inspired Gravity, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{03}, 009 (2006).
+\bibitem{modesto} L.~Modesto, Super-Renormalizable Quantum Gravity, \emph{Physical Review D} \textbf{82}, 044030 (2010).
+\bibitem{wald} R.~M. Wald, \emph{General Relativity}, University of Chicago Press (1984).
+\bibitem{damour} T.~Damour et G.~Esposito-Far\`ese, Tensor-Multi-Scalar Theories of Gravitation, \emph{Classical and Quantum Gravity} \textbf{9}, 2093--2176 (1992).
+\bibitem{bertotti} B.~Bertotti, L.~Iess et P.~Tortora, A Test of General Relativity Using Radio Links with the Cassini Spacecraft, \emph{Nature} \textbf{425}, 374--376 (2003).
+\bibitem{iorio} L.~Iorio, Constraints on a Yukawa Gravitational Potential from Laser Data of LAGEOS Satellites, \emph{Physics Letters A} \textbf{298}, 315--318 (2002).
+\bibitem{lee} J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer et B.~R. Heckel, New Test of the Gravitational $1/r^2$ Law at Separations down to $52\,\mu\mathrm{m}$, \emph{Physical Review Letters} \textbf{124}, 101101 (2020).
+\bibitem{geraci} A.~A. Geraci, S.~J. Smullin, D.~M. Weld, J.~Chiaverini et A.~Kapitulnik, Improved Constraints on Non-Newtonian Forces at 10 Microns, \emph{Physical Review D} \textbf{78}, 022002 (2008).
+\bibitem{ke} J.~Ke, J.~Luo, C.-G. Shao, Y.-J. Tan, W.-H. Tan et S.-Q. Yang, Combined Test of the Gravitational Inverse-Square Law at the Centimeter Range, \emph{Physical Review Letters} \textbf{126}, 211101 (2021).
+\bibitem{holding} S.~C. Holding, F.~D. Stacey et G.~J. Tuck, Gravity in Mines: An Investigation of Newton's Law, \emph{Physical Review D} \textbf{33}, 3487--3494 (1986).
+\bibitem{iorio2012} L.~Iorio, Environmental Fifth-Force Hypothesis for the OPERA Superluminal Neutrino Phenomenology: Constraints from Orbital Motions around the Earth, \emph{Journal of High Energy Physics} \textbf{05}, 073 (2012).
+\bibitem{li} Z.-W. Li, S.-F. Yuan, C.~Lu et Y.~Xie, New Upper Limits on Deviation from the Inverse-Square Law of Gravity in the Solar System: A Yukawa Parameterization, \emph{Research in Astronomy and Astrophysics} \textbf{14}, 139--143 (2014).
+\bibitem{an} Z.-J. An et al., Test of the Gravitational Interaction between Milligram Masses Using a Miniature Torsion Pendulum, \emph{Nature Communications} \textbf{17}, 11425 (2026).
+\bibitem{will} C.~M. Will, The Confrontation between General Relativity and Experiment, \emph{Living Reviews in Relativity} \textbf{17}, 4 (2014).
+\end{thebibliography}
+
+\end{document}

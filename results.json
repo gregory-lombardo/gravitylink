@@ -1,0 +1,236 @@
+{
+  "parameters": {
+    "mu": 1.0,
+    "lambda": 1.0,
+    "alpha": 0.1,
+    "zeta_damping": 0.3,
+    "a_kernel": 0.3,
+    "M_kernel": 0.7,
+    "beta_T": 0.3,
+    "seed": 42
+  },
+  "potential": {
+    "T0": 1.0,
+    "Vmin": -0.25,
+    "m_eff": 1.4142135623730951
+  },
+  "field": {
+    "seeded_mode_k0": 0.2945243112740431,
+    "theory_gamma_undamped": 0.9556439870938082,
+    "theory_gamma_damped": 0.7016263924580615,
+    "fitted_gamma_0p5_to_3p5": 0.6589044627418825,
+    "final_rms": 0.8663062795711509,
+    "final_mean_abs_T": 0.8287493331121778,
+    "final_fraction_abs_T_above_0p8_T0": 0.73828125
+  },
+  "gravity": {
+    "alpha": 0.1,
+    "oscillation_period": 6.283185307179586
+  },
+  "two_boundary": {
+    "endpoint_by_beta": {
+      "0.0": 0.0,
+      "0.5": 0.3333333333333333,
+      "2.0": 0.6666666666666666,
+      "10.0": 0.9090909090909091,
+      "100.0": 0.9900990099009901
+    },
+    "endpoint_mean_beta_2": 0.6666666666666666
+  },
+  "kernel": {
+    "a_kernel": 0.3,
+    "M_kernel_over_mu": 0.7,
+    "s_star_over_mu2": 0.2372878300478144,
+    "mu_star_over_mu": 1.1123344056747568,
+    "pole_residue_factor": 0.6807272258207115,
+    "uniqueness_ratio_a_mu2_over_M2": 0.6122448979591837,
+    "uniqueness_bound_sqrt_e_over_2": 1.165821990798562,
+    "unique_root": true,
+    "envelope_length_times_mu": 8.163265306122451,
+    "static_kernel_asymptotic_max_abs_error_rK_over_mu4_3_to_15": 0.000414262322916866
+  },
+  "coupling": {
+    "beta_T_example": 0.3,
+    "residue_Z": 0.6807272258207115,
+    "alpha_Phi_example": 0.12253090064772808,
+    "phase_phi_rad": 3.141592653589793,
+    "alpha_yukawa_condensed_example": 0.18,
+    "m_eff_over_mu": 1.4142135623730951,
+    "beta_T_for_alpha_Phi_0p10": 0.2710181908324593,
+    "cassini_long_range_beta_T_bound_approx": 0.00239791576165636,
+    "cassini_long_range_alpha_Phi_bound_approx": 7.828363096938184e-06,
+    "alpha_Phi_by_beta_T": {
+      "1.0": 1.361454451641423,
+      "0.3": 0.12253090064772808,
+      "0.1": 0.013614544516414234,
+      "0.01": 0.00013614544516414232
+    }
+  },
+  "parameter_map": {
+    "definition": "lambda_Y = 1/(sqrt(2) mu); alpha_Y = 2 beta_T^2; beta_T_max = sqrt(alpha_max/2)",
+    "anchors": [
+      {
+        "label": "Geraci 10 um",
+        "lambda_m": 1e-05,
+        "alpha_max": 14000.0,
+        "beta_T_max": 83.66600265340756,
+        "mu_eV": 0.013953124595190491
+      },
+      {
+        "label": "Lee 38.6 um",
+        "lambda_m": 3.86e-05,
+        "alpha_max": 1.0,
+        "beta_T_max": 0.7071067811865476,
+        "mu_eV": 0.0036147991179249985
+      },
+      {
+        "label": "Ke 1 cm",
+        "lambda_m": 0.01,
+        "alpha_max": 0.0001,
+        "beta_T_max": 0.007071067811865475,
+        "mu_eV": 1.3953124595190493e-05
+      },
+      {
+        "label": "Mines 200 m (sensibilite)",
+        "lambda_m": 200.0,
+        "alpha_max": 0.01,
+        "beta_T_max": 0.07071067811865475,
+        "mu_eV": 6.976562297595247e-10
+      },
+      {
+        "label": "LAGEOS 1 R_terre",
+        "lambda_m": 6371000.0,
+        "alpha_max": 1e-10,
+        "beta_T_max": 7.0710678118654756e-06,
+        "mu_eV": 2.190099606842018e-14
+      },
+      {
+        "label": "Perigee lunaire 15 R_terre",
+        "lambda_m": 95565000.0,
+        "alpha_max": 3e-11,
+        "beta_T_max": 3.872983346207417e-06,
+        "mu_eV": 1.4600664045613452e-15
+      },
+      {
+        "label": "Planetes 0.15 UA",
+        "lambda_m": 22439000000.0,
+        "alpha_max": 3.1e-11,
+        "beta_T_max": 3.9370039370059055e-06,
+        "mu_eV": 6.2182470676904024e-18
+      }
+    ],
+    "cassini_long_range_beta_T_max": 0.00239791576165636,
+    "short_range_crossings_lee_ke_interpolation": [
+      {
+        "beta_T": 0.3,
+        "lambda_Y_max_m": 0.0001086228022079082,
+        "mu_min_eV": 0.0012845483923793163,
+        "ring_period_max_m_approx": 0.0008678961896411866
+      },
+      {
+        "beta_T": 0.1,
+        "lambda_Y_max_m": 0.00040894626782438,
+        "mu_min_eV": 0.000341197015182997,
+        "ring_period_max_m_approx": 0.003267480679916796
+      },
+      {
+        "beta_T": 0.01,
+        "lambda_Y_max_m": 0.006582223075324874,
+        "mu_min_eV": 2.119819464566205e-05,
+        "ring_period_max_m_approx": 0.05259196237184574
+      }
+    ],
+    "windows": {
+      "beta_T_0p30": "lambda_Y below about 110 um on the Lee-Ke interpolation",
+      "beta_T_0p01": "lambda_Y below about 7 mm, or schematic geophysical window",
+      "beta_T_0p001": "short range, or long range below the Cassini plateau",
+      "earth_planetary_scale": "beta_T of order 4e-6 or below"
+    }
+  },
+  "lab_protocol": {
+    "benchmark": {
+      "beta_T": 0.1,
+      "lambda_Y_m": 0.0002,
+      "mu_eV": 0.0006976562297595247,
+      "ring_period_m": 0.0016,
+      "alpha_Phi": 0.013600000000000004,
+      "alpha_Y": 0.020000000000000004,
+      "separation_min_m": 5.2e-05,
+      "separation_max_m": 0.003,
+      "n_points": 49,
+      "sigma_geo_m": 3e-05,
+      "nuisance_basis": [
+        "constant offset",
+        "Newtonian calibration envelope"
+      ]
+    },
+    "projected_signal_norms": {
+      "oscillating": 0.02503898639396969,
+      "yukawa": 0.010609484682277027
+    },
+    "best_wrong_template_residuals": {
+      "oscillating_fitted_by_yukawa": {
+        "residual_norm": 0.01908651287688962,
+        "best_lambda_m": 0.004584722989392191,
+        "best_amplitude": -2.4354891632365114
+      },
+      "yukawa_fitted_by_oscillating": {
+        "residual_norm": 0.004709075009384971,
+        "best_period_m": 0.003815838259619057,
+        "best_amplitude": 0.025623865562642144
+      }
+    },
+    "eps_required_5sigma": {
+      "detect_oscillating": 0.005007797278793938,
+      "discriminate_oscillating_from_yukawa": 0.003817302575377924,
+      "discriminate_yukawa_from_oscillating": 0.0009418150018769943,
+      "discriminate_both_directions": 0.0009418150018769943
+    },
+    "monte_carlo": [
+      {
+        "eps_per_point": 0.003,
+        "oscillating": {
+          "correct_fraction": 1.0,
+          "median_delta_chi2_margin": 39.952172438654074
+        },
+        "yukawa": {
+          "correct_fraction": 0.6733333333333333,
+          "median_delta_chi2_margin": 1.0628444948608262
+        }
+      },
+      {
+        "eps_per_point": 0.001,
+        "oscillating": {
+          "correct_fraction": 1.0,
+          "median_delta_chi2_margin": 366.0412072228131
+        },
+        "yukawa": {
+          "correct_fraction": 0.9966666666666667,
+          "median_delta_chi2_margin": 20.47222351016975
+        }
+      },
+      {
+        "eps_per_point": 0.0005,
+        "oscillating": {
+          "correct_fraction": 1.0,
+          "median_delta_chi2_margin": 1457.447159783254
+        },
+        "yukawa": {
+          "correct_fraction": 1.0,
+          "median_delta_chi2_margin": 86.7500084647113
+        }
+      }
+    ],
+    "absolute_scale_order_of_magnitude": {
+      "mass_each_kg": 1e-05,
+      "reference_separation_m": 0.0002,
+      "torsion_arm_m": 0.01,
+      "force_ref_N": 1.668575e-13,
+      "torque_ref_N_m": 1.6685750000000001e-15,
+      "torque_noise_density_N_m_sqrtHz": 1.5e-16,
+      "integration_hours_total_eps_0p003": 12.221995606718822,
+      "integration_hours_total_eps_0p001": 109.99796046046936,
+      "integration_hours_total_eps_0p0005": 439.99184184187743
+    }
+  }
+}

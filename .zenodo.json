@@ -1,0 +1,23 @@
+{
+  "title": "GravityLink: two-boundary formalism, tachyonic field and non-local gravitational link",
+  "upload_type": "software",
+  "description": "GravityLink v0.5. Research hypothesis combining a two-boundary variational problem, a tachyonic scalar field, and a time-symmetric non-local gravitational link. Includes the LaTeX note, PDF, reproducible Python simulation, figures and numerical diagnostics. The laboratory protocol compares an oscillating force template with a Yukawa template and quantifies the required sensitivity by Monte Carlo.",
+  "creators": [
+    {
+      "name": "Lombardo, Gregory"
+    }
+  ],
+  "keywords": [
+    "gravitation",
+    "tachyonic field",
+    "non-local action",
+    "conformal coupling",
+    "Yukawa interaction",
+    "short-range gravity",
+    "falsifiability"
+  ],
+  "license": "mit",
+  "version": "0.5",
+  "language": "fra",
+  "notes": "Paper text and figures: CC BY 4.0 recommended. Code: MIT. Author: Gregory Lombardo."
+}

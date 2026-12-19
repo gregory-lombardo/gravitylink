@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "GravityLink: two-boundary formalism, tachyonic field and non-local gravitational link"
+version: "0.5"
+date-released: "2026-12-18"
+authors:
+  - family-names: "Lombardo"
+    given-names: "Gregory"
+license: MIT
+keywords:
+  - gravitation
+  - tachyonic field
+  - non-local action
+  - conformal coupling
+  - Yukawa interaction
+  - short-range gravity
+abstract: >-
+  GravityLink is a research hypothesis combining a two-boundary variational
+  problem, a tachyonic scalar field whose instability leads to condensation,
+  and a time-symmetric non-local action term coupled to gravitation. Version
+  0.5 turns the short-range parameter window into a laboratory protocol:
+  oscillating template versus Yukawa template, nuisance projection, and
+  Monte Carlo sensitivity estimates.
