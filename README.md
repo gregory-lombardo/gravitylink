@@ -10,6 +10,8 @@
 
 **Auteur : Gregory Lombardo**
 
+**ORCID :** [0009-0006-7415-5007](https://orcid.org/0009-0006-7415-5007)
+
 Note de travail et simulation illustrative sur un formalisme à deux bords, un champ tachyonique et un terme de lien gravitationnel non local symétrique en temps.
 
 Statut : hypothèse de recherche. Le texte sépare les résultats établis, les définitions proposées et les prédictions falsifiables.
