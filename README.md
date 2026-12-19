@@ -1,5 +1,13 @@
 # GravityLink
 
+[[DOI](https://zenodo.org/badge/github/1503462938.svg)](https://doi.org/10.5281/zenodo.25425416)
+
+**DOI de la version 0.5 :** [10.5281/zenodo.25425417](https://doi.org/10.5281/zenodo.25425417)
+
+**DOI concept, toutes versions :** [10.5281/zenodo.25425416](https://doi.org/10.5281/zenodo.25425416)
+
+**Dépôt :** https://github.com/gregory-lombardo/gravitylink
+
 **Auteur : Gregory Lombardo**
 
 Note de travail et simulation illustrative sur un formalisme à deux bords, un champ tachyonique et un terme de lien gravitationnel non local symétrique en temps.
