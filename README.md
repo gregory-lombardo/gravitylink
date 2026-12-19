@@ -52,4 +52,6 @@ pdflatex main.tex
 
 ## Licence
 
-Licence à choisir avant publication du dépôt.
+Code de simulation : licence MIT. Texte du papier, figures et documentation : Creative Commons Attribution 4.0 International (CC BY 4.0). Voir `LICENSE.md`.
+
+Auteur : Gregory Lombardo.
